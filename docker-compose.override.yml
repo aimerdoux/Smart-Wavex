@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      target: development
+    environment:
+      - NODE_ENV=development
+      - DEBUG=true
+      - VERBOSE_LOGGING=true
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev

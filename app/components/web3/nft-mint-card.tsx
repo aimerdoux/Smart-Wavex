@@ -18,8 +18,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { useReadNFTData } from "@/app/hooks/useReadNFTData";
-import { useMint } from "@/app/hooks/useMintNFT";
+import { useReadNFTData } from "@/app/hooks/web3/useReadNFTData";
+import { useMint } from "@/app/hooks/web3/useMintNFT";
 import { useSmartAccountClient } from "@account-kit/react";
 import { NFT_CONTRACT_ADDRESS } from "@/lib/constants";
 
@@ -103,9 +103,39 @@ export default function NftMintCard() {
 
         {error && (
           <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-sm text-red-600 break-words overflow-hidden">
-              Error: {error}
-            </p>
+            <div className="flex items-start space-x-2">
+              <div className="flex-shrink-0 mt-0.5">
+                <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div className="flex-1">
+                <p className="text-sm text-red-600 break-words">
+                  {(() => {
+                    const errorMessage = error.toLowerCase();
+                    if (errorMessage.includes('user rejected') || errorMessage.includes('user denied')) {
+                      return 'Transaction was rejected. Please try again and approve the transaction.';
+                    } else if (errorMessage.includes('insufficient funds') || errorMessage.includes('balance')) {
+                      return 'Insufficient funds to complete the minting transaction.';
+                    } else if (errorMessage.includes('network') || errorMessage.includes('rpc')) {
+                      return 'Network error. Please check your connection and try again.';
+                    } else if (errorMessage.includes('failed to find user operation')) {
+                      return 'Transaction is processing. This may take a few moments to appear in your wallet.';
+                    } else if (errorMessage.includes('rate limit') || errorMessage.includes('too many requests')) {
+                      return 'Too many requests. Please wait a moment and try again.';
+                    } else {
+                      return `Minting failed: ${error}`;
+                    }
+                  })()}
+                </p>
+                <button
+                  onClick={handleMint}
+                  className="mt-2 text-xs text-red-700 hover:text-red-900 underline"
+                >
+                  Try again
+                </button>
+              </div>
+            </div>
           </div>
         )}
 

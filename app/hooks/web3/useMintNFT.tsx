@@ -29,7 +29,6 @@ export const useMint = ({ onSuccess }: UseMintNFTParams): UseMintReturn => {
   };
 
   const handleError = (error: Error) => {
-    console.error("Mint error:", error);
     setIsMinting(false);
     setError(error.message || "Failed to mint NFT");
   };

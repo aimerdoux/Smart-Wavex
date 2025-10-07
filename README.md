@@ -1,15 +1,44 @@
-# Smart Wallets Quickstart (Next.js)
+# Smart Wallets Dashboard (Next.js)
 
-Use this template to get started with **embedded smart wallets** using [Alchemy Account Kit](https://www.alchemy.com/docs/wallets).
+A comprehensive **smart wallet dashboard** built with [Alchemy Account Kit](https://www.alchemy.com/docs/wallets) featuring advanced DeFi capabilities and user-friendly interfaces.
 
 ## ✨ Features
 
+### 🔐 Authentication & Account Management
 - Email, passkey & social login using pre‑built UI components
 - Flexible, secure, and cheap smart accounts
-- Gasless transactions powered by ERC-4337 Account Abstraction
-- One‑click NFT mint on Arbitrum Sepolia (no ETH required)
+- Session keys for enhanced security and user experience
 - Server‑side rendering ready – session persisted with cookies
-- TailwindCSS + shadcn/ui components, React Query, TypeScript
+
+### 💸 Transaction Capabilities
+- **Gasless transactions** powered by ERC-4337 Account Abstraction
+- **Token transfers** with automatic gas sponsorship detection
+- **Transaction history** with detailed filtering and analytics
+- **Real-time transaction tracking** with status updates
+
+### 🎨 NFT Features
+- **One‑click NFT mint** on Arbitrum Sepolia (no ETH required)
+- **NFT gallery** with metadata display and collection management
+- **NFT portfolio tracking** with real-time value updates
+
+### 💰 DeFi Integration
+- **Token portfolio** with real-time balance tracking
+- **Token swapping** interface (coming soon)
+- **On-ramp integration** for easy fiat-to-crypto conversion
+- **Multi-token support** with automatic token discovery
+
+### 🌐 Network & Infrastructure
+- **Network information display** with real-time chain data
+- **Multi-network support** with automatic endpoint detection
+- **Gas optimization** with intelligent fee estimation
+- **Error handling** with user-friendly messages
+
+### 🎨 User Experience
+- **Modern UI** with TailwindCSS + shadcn/ui components
+- **Responsive design** optimized for all devices
+- **Dark/light theme support** (coming soon)
+- **Real-time updates** with React Query
+- **TypeScript** for enhanced developer experience
 
 ![Smart Wallet Quickstart](https://github.com/user-attachments/assets/2903fb78-e632-4aaa-befd-5775c60e1ca2)
 
@@ -57,7 +86,7 @@ Note: for production, you should [protect](https://www.alchemy.com/docs/wallets/
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), first **Login**, then try minting a new NFT.
+Open [http://localhost:3001](http://localhost:3001), first **Login**, then explore the comprehensive dashboard features including token transfers, NFT management, and transaction history.
 
 Congrats! You've created a new smart wallet and sent your first sponsored transaction!
 
@@ -66,20 +95,63 @@ See what else you can do with [smart wallets](https://www.alchemy.com/docs/walle
 ## 🗂 Project layout
 
 ```
-app/           # Next.js pages & components
-components/ui/ # shadcn/ui primitives
-lib/           # constants & helpers
-config.ts      # Account Kit + Gas Sponsorship setup
-tailwind.config.ts
+app/
+├── components/          # React components
+│   ├── GaslessTransfer.tsx    # Gasless token transfer interface
+│   ├── NFTGallery.tsx         # NFT collection display
+│   ├── OnRamp.tsx             # Fiat-to-crypto on-ramp
+│   ├── SessionKeys.tsx        # Session key management
+│   ├── TokenPortfolio.tsx     # Token balance display
+│   ├── TradingInterface.tsx   # Token swap interface
+│   ├── TransactionHistory.tsx # Transaction history & analytics
+│   ├── header.tsx             # App header with navigation
+│   ├── network-info.tsx       # Network information display
+│   ├── user-info-card.tsx     # User account information
+│   └── ...                    # Other UI components
+├── hooks/               # Custom React hooks
+│   ├── useAlchemySwap.tsx     # Token swapping logic
+│   ├── useGaslessTransactions.tsx # Gasless transaction handling
+│   ├── useMintNFT.tsx         # NFT minting functionality
+│   ├── useNFTPortfolio.tsx    # NFT portfolio management
+│   ├── useOnRamp.tsx          # On-ramp integration
+│   ├── useSessionKeys.tsx     # Session key management
+│   ├── useTokenPortfolio.tsx  # Token portfolio tracking
+│   └── useTransactionHistory.tsx # Transaction history fetching
+├── globals.css          # Global styles
+├── layout.tsx           # Root layout component
+├── page.tsx             # Main dashboard page
+└── providers.tsx        # Context providers
+
+components/ui/           # shadcn/ui primitives
+lib/                     # Constants & utility functions
+config.ts                # Account Kit + Gas Sponsorship setup
+tsconfig.json            # TypeScript configuration
+tailwind.config.ts       # Tailwind CSS configuration
 ```
 
 ## 🏗️ How it works
 
-1. `config.ts` initializes Account Kit with your API key, Arbitrum Sepolia chain, and Gas Sponsorship policy.
-2. `Providers` wraps the app with `AlchemyAccountProvider` & React Query.
-3. `LoginCard` opens the authentication modal (`useAuthModal`).
-4. After login, `useSmartAccountClient` exposes the smart wallet.
-5. `NftMintCard` uses `useSendUserOperation` to call `mintTo()` on the demo ERC‑721, with gas paid by the Paymaster.
+### Core Architecture
+1. **Configuration**: `config.ts` initializes Account Kit with your API key, Arbitrum Sepolia chain, and Gas Sponsorship policy
+2. **Providers**: `Providers` wraps the app with `AlchemyAccountProvider` & React Query for state management
+3. **Authentication**: `LoginCard` opens the authentication modal using `useAuthModal` hook
+4. **Smart Wallet**: After login, `useSmartAccountClient` exposes the smart wallet for transactions
+
+### Key Features Implementation
+- **Gasless Transfers**: `GaslessTransfer` component uses `useGaslessTransactions` hook to send tokens without gas fees
+- **NFT Management**: `NFTGallery` displays user's NFT collection using `useNFTPortfolio` hook
+- **Token Portfolio**: `TokenPortfolio` shows real-time token balances via `useTokenPortfolio` hook
+- **Transaction History**: `TransactionHistory` provides detailed transaction analytics with filtering
+- **Session Keys**: `SessionKeys` component manages session-based authentication for enhanced UX
+- **Network Info**: `NetworkInfo` displays real-time network status and chain information
+- **On-Ramp**: `OnRamp` component integrates fiat-to-crypto conversion capabilities
+
+### Transaction Flow
+1. User initiates transaction through any interface (transfer, mint, swap)
+2. Smart wallet checks for gas sponsorship eligibility
+3. Transaction is submitted via `useSendUserOperation` with automatic gas optimization
+4. Real-time status updates are provided through the transaction history system
+5. All transactions are tracked and displayed in the comprehensive dashboard
 
 ## 📚 Docs & resources
 

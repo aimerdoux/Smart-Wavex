@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import { useLogout, useSignerStatus } from "@account-kit/react";
 import Image from "next/image";
+import { NetworkInfo } from "./network-info";
 
 export default function Header() {
   const { logout } = useLogout();
@@ -20,7 +21,10 @@ export default function Header() {
           />
         </div>
 
-        {isConnected && (
+        <div className="flex items-center gap-4">
+          <NetworkInfo variant="header" />
+          
+          {isConnected && (
           <Button
             variant="ghost"
             size="sm"
@@ -30,7 +34,8 @@ export default function Header() {
             <LogOut className="h-4 w-4" />
             <span>Logout</span>
           </Button>
-        )}
+          )}
+        </div>
       </div>
     </header>
   );
